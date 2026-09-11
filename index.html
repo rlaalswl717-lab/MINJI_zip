@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6FBF9">
+
+  <title>MINJI.zip | 김민지, Oncology MSL</title>
+  <meta name="description" content="From Bedside to Beyond. 환자의 곁에서 시작해 더 많은 환자의 내일을 고민하는 Oncology MSL 김민지의 모바일 자기소개 페이지입니다.">
+
+  <!-- 공개 배포 시 아래 URL만 실제 주소로 바꾸면 됩니다. -->
+  <link rel="canonical" href="https://rlaalswl717-lab.github.io/MINJI_zip/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MINJI.zip | From Bedside to Beyond">
+  <meta property="og:description" content="Clinical · Oncology · Global · AI · Investor · Active · Music">
+  <meta property="og:url" content="https://rlaalswl717-lab.github.io/MINJI_zip/">
+
+  <style>
+    :root{
+      --bg:#F6FBF9;
+      --paper:#FFFFFF;
+      --ink:#163D35;
+      --muted:#6C817B;
+      --accent:#238A72;
+      --accent-2:#76C6AE;
+      --soft:#E7F5F0;
+      --line:#DFECE7;
+      --shadow:0 10px 30px rgba(18,72,59,.07);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at 85% 6%, rgba(118,198,174,.18), transparent 28%),
+        linear-gradient(180deg,#F4FBF8 0%,#FFFFFF 38%,#F6FBF9 100%);
+      color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo",
+                  "Noto Sans KR","Malgun Gothic",Arial,sans-serif;
+      -webkit-font-smoothing:antialiased;
+      word-break:keep-all;
+    }
+
+    main{
+      width:min(100%,720px);
+      margin:0 auto;
+      padding:0 18px 72px;
+    }
+
+    .hero{
+      min-height:92svh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:46px 4px 28px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      width:max-content;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border:1px solid #D8EBE5;
+      border-radius:999px;
+      background:rgba(255,255,255,.76);
+      color:var(--accent);
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.08em;
+      backdrop-filter:blur(10px);
+    }
+
+    h1{
+      margin:18px 0 8px;
+      font-size:clamp(48px,13vw,72px);
+      line-height:.98;
+      letter-spacing:-.055em;
+    }
+
+    .hero-sub{
+      margin:0;
+      color:var(--accent);
+      font-size:clamp(22px,6vw,30px);
+      font-weight:850;
+      letter-spacing:-.035em;
+    }
+
+    .hero-copy{
+      margin:24px 0 0;
+      max-width:560px;
+      color:#365E55;
+      font-size:17px;
+      line-height:1.72;
+      letter-spacing:-.01em;
+    }
+
+    .hero-copy b{color:var(--ink)}
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:24px;
+    }
+
+    .chip{
+      padding:8px 11px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:#fff;
+      font-size:12px;
+      font-weight:800;
+      box-shadow:0 5px 14px rgba(18,72,59,.035);
+    }
+
+    .scroll{
+      margin-top:34px;
+      color:#90A39E;
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.16em;
+    }
+
+    section{
+      padding:54px 0;
+      border-top:1px solid var(--line);
+    }
+
+    .section-kicker{
+      margin:0 0 8px;
+      color:var(--accent);
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:.16em;
+    }
+
+    h2{
+      margin:0 0 12px;
+      font-size:clamp(28px,7vw,38px);
+      line-height:1.15;
+      letter-spacing:-.045em;
+    }
+
+    .section-lead{
+      margin:0 0 24px;
+      color:#4F6E67;
+      font-size:15px;
+      line-height:1.7;
+    }
+
+    .story-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+    }
+
+    .story-card{
+      position:relative;
+      overflow:hidden;
+      padding:18px 18px 17px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.88);
+      box-shadow:var(--shadow);
+    }
+
+    .story-card::after{
+      content:"";
+      position:absolute;
+      right:-24px;
+      top:-24px;
+      width:84px;
+      height:84px;
+      border-radius:50%;
+      background:var(--soft);
+      z-index:0;
+    }
+
+    .story-card>*{position:relative;z-index:1}
+    .story-icon{font-size:26px}
+    .story-card h3{
+      margin:8px 0 4px;
+      font-size:18px;
+      letter-spacing:-.025em;
+    }
+    .story-card p{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.65;
+    }
+
+    .goal{
+      padding:22px;
+      border-radius:24px;
+      background:linear-gradient(135deg,#E8F6F1,#F8FCFA);
+      border:1px solid #D7EDE5;
+    }
+
+    .goal-words{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
+      color:var(--deep, #0D5648);
+      font-size:18px;
+      font-weight:900;
+      letter-spacing:-.02em;
+    }
+
+    .dot{color:var(--accent-2)}
+
+    .goal p{
+      margin:0;
+      text-align:center;
+      color:#315A50;
+      font-size:15px;
+      line-height:1.7;
+    }
+
+    .journey{
+      margin-top:18px;
+      display:grid;
+      gap:9px;
+    }
+
+    .journey-row{
+      display:grid;
+      grid-template-columns:42px 1fr;
+      gap:12px;
+      align-items:center;
+      padding:14px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+    }
+    .journey-row .ico{
+      display:grid;
+      place-items:center;
+      width:42px;height:42px;
+      border-radius:14px;
+      background:var(--soft);
+      font-size:21px;
+    }
+    .journey-row b{
+      display:block;
+      font-size:15px;
+      margin-bottom:2px;
+    }
+    .journey-row small{
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.45;
+    }
+
+    .keywords-head{
+      margin-bottom:18px;
+    }
+
+    .keywords-title{
+      margin:0;
+      font-size:31px;
+      line-height:1.15;
+      letter-spacing:-.04em;
+    }
+
+    .keywords-sub{
+      margin:8px 0 0;
+      color:var(--accent);
+      font-weight:850;
+      font-size:15px;
+    }
+
+    .keyword-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+
+    details.keyword{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+      box-shadow:0 5px 16px rgba(18,72,59,.04);
+      overflow:hidden;
+    }
+
+    details.keyword summary{
+      list-style:none;
+      cursor:pointer;
+      padding:15px;
+      min-height:118px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      user-select:none;
+    }
+
+    details.keyword summary::-webkit-details-marker{display:none}
+
+    .kw-icon{font-size:24px}
+    .kw-name{
+      display:block;
+      margin-top:8px;
+      font-size:16px;
+      font-weight:900;
+      letter-spacing:-.025em;
+    }
+    .kw-short{
+      display:block;
+      margin-top:4px;
+      color:var(--muted);
+      font-size:11.5px;
+      line-height:1.4;
+    }
+    .tap{
+      display:block;
+      margin-top:9px;
+      color:#98AAA5;
+      font-size:10px;
+      font-weight:800;
+      letter-spacing:.06em;
+    }
+
+    .kw-more{
+      padding:0 15px 15px;
+      border-top:1px solid #EDF3F1;
+      color:#4E6D66;
+      font-size:12px;
+      line-height:1.65;
+    }
+    .kw-more p{margin:12px 0 0}
+
+    .conversation{
+      margin-top:16px;
+      padding:16px 17px;
+      border:1px dashed #CFE5DE;
+      border-radius:18px;
+      color:#4A6A62;
+      font-size:13px;
+      line-height:1.6;
+      background:rgba(255,255,255,.65);
+    }
+    .conversation b{color:var(--accent)}
+
+    .final{
+      min-height:82svh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      text-align:center;
+    }
+    .final small{
+      color:var(--accent);
+      font-weight:900;
+      letter-spacing:.14em;
+    }
+    .loaded{
+      margin:10px 0 0;
+      font-size:clamp(38px,10vw,54px);
+      line-height:1.05;
+      font-weight:950;
+      letter-spacing:-.055em;
+    }
+    .progress{
+      width:min(92%,430px);
+      height:10px;
+      margin:20px auto 18px;
+      background:#E2ECE9;
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .progress span{
+      display:block;
+      width:29%;
+      height:100%;
+      border-radius:999px;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    }
+    .final-copy{
+      margin:0 auto;
+      max-width:500px;
+      color:#46675F;
+      font-size:15px;
+      line-height:1.75;
+    }
+    .final-copy b{color:var(--ink)}
+    .continue{
+      margin-top:20px;
+      color:var(--accent);
+      font-size:13px;
+      font-weight:900;
+      letter-spacing:.18em;
+    }
+    footer{
+      margin-top:34px;
+      color:#96A8A3;
+      font-size:10.5px;
+      line-height:1.6;
+    }
+
+    @media (min-width:560px){
+      .story-grid{grid-template-columns:repeat(3,1fr)}
+      details.keyword summary{min-height:126px}
+    }
+
+    @media (max-width:380px){
+      .keyword-grid{grid-template-columns:1fr}
+      details.keyword summary{min-height:auto}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+    }
+  </style>
+</head>
+
+<body>
+<main>
+  <section class="hero">
+    <span class="eyebrow">👋 NICE TO MEET YOU</span>
+    <h1>MINJI.zip</h1>
+    <p class="hero-sub">From Bedside to Beyond.</p>
+
+    <p class="hero-copy">
+      환자의 가장 가까운 곳에서 시작해,<br>
+      <b>더 많은 환자의 내일</b>을 고민하는<br>
+      <b>Oncology MSL 김민지</b>입니다.
+    </p>
+
+    <div class="chips" aria-label="핵심 경력">
+      <span class="chip">🩺 RN</span>
+      <span class="chip">🇺🇸 NCLEX-RN</span>
+      <span class="chip">🏥 5Y Clinical</span>
+      <span class="chip">🌏 23 Countries</span>
+      <span class="chip">🤖 AI Explorer</span>
+    </div>
+
+    <div class="scroll">SCROLL TO OPEN ↓</div>
+  </section>
+
+  <section>
+    <p class="section-kicker">01 · MY STORY</p>
+    <h2>Helping People.<br>Thinking Wider.</h2>
+    <p class="section-lead">
+      한눈에 보는 제 시작과 방향입니다.
+    </p>
+
+    <div class="story-grid">
+      <article class="story-card">
+        <div class="story-icon">💚</div>
+        <h3>Helping</h3>
+        <p>해외 의료봉사 · 유기견센터 정기 봉사<br>“누군가에게 도움이 되는 사람”</p>
+      </article>
+
+      <article class="story-card">
+        <div class="story-icon">🩺</div>
+        <h3>Bedside</h3>
+        <p>중학생 때부터 꿈꾼 ICU Nurse<br>서울아산병원 임상 5년</p>
+      </article>
+
+      <article class="story-card">
+        <div class="story-icon">🌏</div>
+        <h3>Wider World</h3>
+        <p>호주 교환학생 · 미국 병원 인턴십<br>23개국 · K-Culture Buddy</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-kicker">02 · WHY PHARMA?</p>
+    <h2>One Goal.</h2>
+
+    <div class="goal">
+      <div class="goal-words">
+        <span>Patient</span><span class="dot">•</span>
+        <span>Science</span><span class="dot">•</span>
+        <span>Partnership</span>
+      </div>
+      <p>
+        환자 한 사람의 곁에서 배운 임상 경험을 바탕으로,<br>
+        이제는 <b>더 많은 환자에게 도움이 되는 Medical Professional</b>로 성장하고 싶습니다.
+      </p>
+    </div>
+
+    <div class="journey" aria-label="커리어 방향">
+      <div class="journey-row">
+        <div class="ico">🩺</div>
+        <div><b>BEDSIDE</b><small>환자의 가장 가까운 곳에서</small></div>
+      </div>
+      <div class="journey-row">
+        <div class="ico">🔬</div>
+        <div><b>SCIENCE</b><small>의학적 근거와 연구를 연결하고</small></div>
+      </div>
+      <div class="journey-row">
+        <div class="ico">🤝</div>
+        <div><b>PARTNERSHIP</b><small>교수님들과 더 나은 치료의 내일로</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="keywords-head">
+      <p class="section-kicker">03 · ABOUT ME</p>
+      <h2 class="keywords-title">7 Keywords About Me</h2>
+      <p class="keywords-sub">Curious. Colorful. Growing.</p>
+    </div>
+
+    <div class="keyword-grid">
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">🩺</span>
+          <span>
+            <span class="kw-name">Clinical</span>
+            <span class="kw-short">5 Years Clinical Experience</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>서울아산병원 임상 경험을 바탕으로 환자 관점과 현장 감각을 중요하게 생각합니다.</p></div>
+      </details>
+
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">🔬</span>
+          <span>
+            <span class="kw-name">Oncology</span>
+            <span class="kw-short">MSL · Research · Medical Communication</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>근거를 이해하고, 좋은 임상적 질문과 연구가 연결될 수 있도록 돕는 일을 하고 있습니다.</p></div>
+      </details>
+
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">🌏</span>
+          <span>
+            <span class="kw-name">Global</span>
+            <span class="kw-short">23 Countries · Global Experience</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>호주 교환학생, 미국 병원 인턴십, 23개국 여행을 통해 다양한 관점과 문화를 경험했습니다.</p></div>
+      </details>
+
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">🤖</span>
+          <span>
+            <span class="kw-name">AI</span>
+            <span class="kw-short">Learn Faster · Work Smarter</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>AI를 학습, 정보 정리, 아이디어 확장에 적극 활용하며 더 빠르고 깊게 배우는 방법을 탐구합니다.</p></div>
+      </details>
+
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">📈</span>
+          <span>
+            <span class="kw-name">Investor</span>
+            <span class="kw-short">ETF · U.S. & Korea · FX · Bonds · Gold</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>시장과 거시경제를 공부하며 ETF, 미국·한국 주식, 환율, 채권, 금 등으로 포트폴리오를 관리합니다.</p></div>
+      </details>
+
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">🏃‍♀️</span>
+          <span>
+            <span class="kw-name">Active</span>
+            <span class="kw-short">Hiking · Running · Fitness · Pilates · Pole Dance</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>새로운 운동을 배우는 과정과 꾸준히 몸을 쓰는 생활을 좋아합니다.</p></div>
+      </details>
+
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">🎹</span>
+          <span>
+            <span class="kw-name">Music</span>
+            <span class="kw-short">Piano · Drums · Singing</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>피아노와 드럼을 연주하고 노래하는 것을 좋아합니다. 음악은 오래된 취미이자 에너지원입니다.</p></div>
+      </details>
+    </div>
+
+    <div class="conversation">
+      <b>Different interests, more conversations.</b><br>
+      의료·연구부터 여행, AI, 투자, 운동, 음악까지 — 다양한 주제로 이야기 나누는 것을 좋아합니다.
+    </div>
+  </section>
+
+  <section class="final">
+    <small>STILL LOADING...</small>
+    <div class="loaded">MINJI.zip<br>29% loaded</div>
+    <div class="progress" aria-label="29 percent loaded"><span></span></div>
+
+    <p class="final-copy">
+      아직 배우고, 연결하고, 성장할 이야기가 많이 남아 있습니다.<br><br>
+      <b>다음 이야기는 교수님과 함께 만들어가고 싶습니다.</b>
+    </p>
+
+    <div class="continue">TO BE CONTINUED...</div>
+
+    <footer>
+      From Bedside to Beyond · 김민지, Oncology MSL<br>
+      Personal introduction page
+    </footer>
+  </section>
+</main>
+</body>
+</html>
