@@ -204,11 +204,11 @@
       display:flex;
       align-items:center;
       justify-content:center;
-      gap:10px;
+      gap:8px 10px;
       flex-wrap:wrap;
       margin-bottom:14px;
       color:var(--deep, #0D5648);
-      font-size:18px;
+      font-size:clamp(15px,4.8vw,18px);
       font-weight:900;
       letter-spacing:-.02em;
     }
@@ -222,6 +222,11 @@
       font-size:15px;
       line-height:1.7;
     }
+
+    /* One goal 문구: 의미 단위 4줄. 폭이 좁은 폰에서도 줄이 어색하게 끊기지 않도록 글자 크기를 폭에 맞춰 조절 */
+    .goal .goal-copy{font-size:clamp(13.5px,3.9vw,15px)}
+    .goal-copy .ln{display:block;text-wrap:balance}
+    .nb{white-space:nowrap}
 
     .journey{
       margin-top:18px;
@@ -275,6 +280,41 @@
       font-weight:850;
       font-size:15px;
     }
+
+    /* 7개 키워드 앞글자 → MAGICAL */
+    .acronym{margin:0 0 20px}
+    .ac-letters{
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:6px;
+    }
+    .ac-letters i{
+      display:grid;
+      place-items:center;
+      aspect-ratio:1;
+      border-radius:13px;
+      background:linear-gradient(145deg,var(--accent),var(--accent-2));
+      color:#fff;
+      font-style:normal;
+      font-size:clamp(18px,6.4vw,28px);
+      font-weight:900;
+      box-shadow:0 6px 14px rgba(35,138,114,.22);
+    }
+    .ac-cap{
+      margin:12px 0 0;
+      color:#4F6E67;
+      font-size:13px;
+      line-height:1.5;
+      text-align:center;
+    }
+    .ac-cap b{color:var(--accent);letter-spacing:.06em}
+    .kw-name .ini{color:var(--accent)}
+
+    @media (prefers-reduced-motion:no-preference){
+      .js .ac-letters i{opacity:0;transform:translateY(10px) scale(.85)}
+      .js .ac-letters.in i{animation:pop .5s cubic-bezier(.2,.9,.3,1.3) forwards;animation-delay:calc(var(--n)*.09s)}
+    }
+    @keyframes pop{to{opacity:1;transform:none}}
 
     .keyword-grid{
       display:grid;
@@ -377,11 +417,21 @@
     }
     .progress span{
       display:block;
+      position:relative;
+      overflow:hidden;
       width:29%;
       height:100%;
       border-radius:999px;
       background:linear-gradient(90deg,var(--accent),var(--accent-2));
     }
+    /* 막대 위를 흐르는 사선 줄무늬: 계속 로딩 중인 느낌 */
+    .progress span::after{
+      content:"";
+      position:absolute;
+      top:0;bottom:0;left:-24px;right:0;
+      background:repeating-linear-gradient(45deg,rgba(255,255,255,.34) 0 8px,rgba(255,255,255,0) 8px 16px);
+    }
+    .loaded .num{font-variant-numeric:tabular-nums}
     .final-copy{
       margin:0 auto;
       max-width:500px;
@@ -397,6 +447,94 @@
       font-weight:900;
       letter-spacing:.18em;
     }
+    .final-copy{text-wrap:balance}
+
+    /* 점 세 개가 순서대로 깜빡이는 "..." */
+    .dots i{
+      display:inline-block;
+      width:3px;height:3px;
+      margin-left:3px;
+      border-radius:50%;
+      background:currentColor;
+    }
+
+    /* 로딩 현황 로그 */
+    .load-log{
+      list-style:none;
+      margin:0 auto 24px;
+      padding:4px 16px;
+      width:min(92%,430px);
+      text-align:left;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:rgba(255,255,255,.82);
+      box-shadow:0 5px 16px rgba(18,72,59,.04);
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Apple SD Gothic Neo","Noto Sans KR",monospace;
+      font-size:12.5px;
+    }
+    .load-log li{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:11px 0;
+      border-bottom:1px dashed #E3EFEA;
+      color:#3E6258;
+    }
+    .load-log li:last-child{border-bottom:0}
+    .load-log .tx{flex:1;min-width:0}
+    .load-log em{font-style:normal;color:#93A7A1;font-size:11.5px}
+    .load-log .now{color:var(--ink);font-weight:700}
+    .load-log .now em{color:var(--accent)}
+
+    .st{flex:none;width:14px;height:14px;border-radius:50%}
+    .st.ok{position:relative;background:var(--accent)}
+    .st.ok::after{
+      content:"";
+      position:absolute;
+      left:4.5px;top:2px;
+      width:3px;height:6px;
+      border:solid #fff;
+      border-width:0 2px 2px 0;
+      transform:rotate(45deg);
+    }
+    .st.spin{
+      box-sizing:border-box;
+      border:2px solid #CFE5DE;
+      border-top-color:var(--accent);
+    }
+
+    .cursor{
+      display:inline-block;
+      width:2px;height:.95em;
+      margin-left:5px;
+      vertical-align:-.12em;
+      background:var(--accent);
+    }
+
+    /* 로딩 시작 전(JS가 켜진 경우)에는 숨겨 두고, 화면에 들어오면 순서대로 등장 */
+    .js .load-log li{opacity:0;transform:translateY(8px)}
+    .js .final .continue{opacity:0}
+    .final.is-done .continue{opacity:1;transition:opacity .7s ease .3s}
+    .final.is-loading .load-log li{
+      animation:rise .5s ease forwards;
+      animation-delay:calc(.45s + var(--i)*.6s);
+    }
+    @keyframes rise{to{opacity:1;transform:none}}
+
+    @media (prefers-reduced-motion:no-preference){
+      .progress span::after{animation:stripes .9s linear infinite}
+      .st.spin{animation:spin .8s linear infinite}
+      .dots i{animation:dotblink 1.2s infinite}
+      .dots i:nth-child(2){animation-delay:.2s}
+      .dots i:nth-child(3){animation-delay:.4s}
+      .cursor{animation:caret 1s steps(1) infinite}
+      .load-log .now em{animation:dotblink 1.6s ease-in-out infinite}
+    }
+    @keyframes stripes{to{transform:translateX(22.627px)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes dotblink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+    @keyframes caret{50%{opacity:0}}
+
     footer{
       margin-top:34px;
       color:#96A8A3;
@@ -407,6 +545,10 @@
     @media (min-width:560px){
       .story-grid{grid-template-columns:repeat(3,1fr)}
       details.keyword summary{min-height:126px}
+    }
+
+    @media (max-width:420px){
+      .goal{padding:22px 16px}
     }
 
     @media (max-width:380px){
@@ -482,9 +624,11 @@
         <span>Science</span><span class="dot">•</span>
         <span>Partnership</span>
       </div>
-      <p>
-        환자 한 사람의 곁에서 배운 임상 경험을 바탕으로,<br>
-        이제는 <b>더 많은 환자에게 도움이 되는 Medical Professional</b>로 성장하고 싶습니다.
+      <p class="goal-copy">
+        <span class="ln">환자 한 사람의 곁에서 배운</span>
+        <span class="ln">임상 경험을 바탕으로,</span>
+        <span class="ln">이제는 <b>더 많은 환자에게 도움이 되는</b></span>
+        <span class="ln"><b class="nb">Medical Professional</b>로 성장하고 싶습니다.</span>
       </p>
     </div>
 
@@ -511,72 +655,31 @@
       <p class="keywords-sub">Curious. Colorful. Growing.</p>
     </div>
 
+    <div class="acronym" role="img" aria-label="7개 키워드의 앞글자를 모으면 MAGICAL">
+      <div class="ac-letters" aria-hidden="true">
+        <i style="--n:0">M</i><i style="--n:1">A</i><i style="--n:2">G</i><i style="--n:3">I</i><i style="--n:4">C</i><i style="--n:5">A</i><i style="--n:6">L</i>
+      </div>
+      <p class="ac-cap">7개 키워드의 앞글자를 모으면 <b>MAGICAL</b> ✨</p>
+    </div>
+
     <div class="keyword-grid">
       <details class="keyword">
         <summary>
-          <span class="kw-icon">🩺</span>
+          <span class="kw-icon">🎹</span>
           <span>
-            <span class="kw-name">Clinical</span>
-            <span class="kw-short">5 Years Clinical Experience</span>
+            <span class="kw-name"><span class="ini">M</span>usic</span>
+            <span class="kw-short">Piano · Drums · Singing</span>
             <span class="tap">TAP TO OPEN +</span>
           </span>
         </summary>
-        <div class="kw-more"><p>서울아산병원 임상 경험을 바탕으로 환자 관점과 현장 감각을 중요하게 생각합니다.</p></div>
-      </details>
-
-      <details class="keyword">
-        <summary>
-          <span class="kw-icon">🔬</span>
-          <span>
-            <span class="kw-name">Oncology</span>
-            <span class="kw-short">MSL · Research · Medical Communication</span>
-            <span class="tap">TAP TO OPEN +</span>
-          </span>
-        </summary>
-        <div class="kw-more"><p>근거를 이해하고, 좋은 임상적 질문과 연구가 연결될 수 있도록 돕는 일을 하고 있습니다.</p></div>
-      </details>
-
-      <details class="keyword">
-        <summary>
-          <span class="kw-icon">🌏</span>
-          <span>
-            <span class="kw-name">Global</span>
-            <span class="kw-short">23 Countries · Global Experience</span>
-            <span class="tap">TAP TO OPEN +</span>
-          </span>
-        </summary>
-        <div class="kw-more"><p>호주 교환학생, 미국 병원 인턴십, 23개국 여행을 통해 다양한 관점과 문화를 경험했습니다.</p></div>
-      </details>
-
-      <details class="keyword">
-        <summary>
-          <span class="kw-icon">🤖</span>
-          <span>
-            <span class="kw-name">AI</span>
-            <span class="kw-short">Learn Faster · Work Smarter</span>
-            <span class="tap">TAP TO OPEN +</span>
-          </span>
-        </summary>
-        <div class="kw-more"><p>AI를 학습, 정보 정리, 아이디어 확장에 적극 활용하며 더 빠르고 깊게 배우는 방법을 탐구합니다.</p></div>
-      </details>
-
-      <details class="keyword">
-        <summary>
-          <span class="kw-icon">📈</span>
-          <span>
-            <span class="kw-name">Investor</span>
-            <span class="kw-short">ETF · U.S. & Korea · FX · Bonds · Gold</span>
-            <span class="tap">TAP TO OPEN +</span>
-          </span>
-        </summary>
-        <div class="kw-more"><p>시장과 거시경제를 공부하며 ETF, 미국·한국 주식, 환율, 채권, 금 등으로 포트폴리오를 관리합니다.</p></div>
+        <div class="kw-more"><p>피아노와 드럼을 연주하고 노래하는 것을 좋아합니다. 음악은 오래된 취미이자 에너지원입니다.</p></div>
       </details>
 
       <details class="keyword">
         <summary>
           <span class="kw-icon">🏃‍♀️</span>
           <span>
-            <span class="kw-name">Active</span>
+            <span class="kw-name"><span class="ini">A</span>ctive</span>
             <span class="kw-short">Hiking · Running · Fitness · Pilates · Pole Dance</span>
             <span class="tap">TAP TO OPEN +</span>
           </span>
@@ -586,14 +689,62 @@
 
       <details class="keyword">
         <summary>
-          <span class="kw-icon">🎹</span>
+          <span class="kw-icon">🌏</span>
           <span>
-            <span class="kw-name">Music</span>
-            <span class="kw-short">Piano · Drums · Singing</span>
+            <span class="kw-name"><span class="ini">G</span>lobal</span>
+            <span class="kw-short">23 Countries · Global Experience</span>
             <span class="tap">TAP TO OPEN +</span>
           </span>
         </summary>
-        <div class="kw-more"><p>피아노와 드럼을 연주하고 노래하는 것을 좋아합니다. 음악은 오래된 취미이자 에너지원입니다.</p></div>
+        <div class="kw-more"><p>호주 교환학생, 미국 병원 인턴십, 23개국 여행을 통해 다양한 관점과 문화를 경험했습니다.</p></div>
+      </details>
+
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">📈</span>
+          <span>
+            <span class="kw-name"><span class="ini">I</span>nvestor</span>
+            <span class="kw-short">ETF · U.S. & Korea · FX · Bonds · Gold</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>시장과 거시경제를 공부하며 ETF, 미국·한국 주식, 환율, 채권, 금 등으로 포트폴리오를 관리합니다.</p></div>
+      </details>
+
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">🩺</span>
+          <span>
+            <span class="kw-name"><span class="ini">C</span>linical</span>
+            <span class="kw-short">5 Years Clinical Experience</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>서울아산병원 임상 경험을 바탕으로 환자 관점과 현장 감각을 중요하게 생각합니다.</p></div>
+      </details>
+
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">🤖</span>
+          <span>
+            <span class="kw-name"><span class="ini">A</span>I</span>
+            <span class="kw-short">Learn Faster · Work Smarter</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>AI를 학습, 정보 정리, 아이디어 확장에 적극 활용하며 더 빠르고 깊게 배우는 방법을 탐구합니다.</p></div>
+      </details>
+
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">🔬</span>
+          <span>
+            <span class="kw-name"><span class="ini">L</span>ife Science</span>
+            <span class="kw-short">Oncology MSL · Research · Medical Communication</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>근거를 이해하고, 좋은 임상적 질문과 연구가 연결될 수 있도록 돕는 일을 하고 있습니다.</p></div>
       </details>
     </div>
 
@@ -603,17 +754,24 @@
     </div>
   </section>
 
-  <section class="final">
-    <small>STILL LOADING...</small>
-    <div class="loaded">MINJI.zip<br>29% loaded</div>
-    <div class="progress" aria-label="29 percent loaded"><span></span></div>
+  <section class="final" id="final">
+    <small>STILL LOADING<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></small>
+    <div class="loaded">MINJI.zip<br><span class="num" id="pct">29</span>% loaded</div>
+    <div class="progress" role="progressbar" aria-label="29 percent loaded" aria-valuemin="0" aria-valuemax="100" aria-valuenow="29"><span id="bar"></span></div>
+
+    <ul class="load-log" aria-label="로딩 현황">
+      <li style="--i:0"><span class="st ok"></span><span class="tx">Bedside · 임상 5년</span><em>loaded</em></li>
+      <li style="--i:1"><span class="st ok"></span><span class="tx">Oncology · MSL</span><em>loaded</em></li>
+      <li style="--i:2"><span class="st ok"></span><span class="tx">Global · 23 Countries</span><em>loaded</em></li>
+      <li style="--i:3" class="now"><span class="st spin"></span><span class="tx">Next chapter · with you</span><em>loading…</em></li>
+    </ul>
 
     <p class="final-copy">
       아직 배우고, 연결하고, 성장할 이야기가 많이 남아 있습니다.<br><br>
       <b>다음 이야기는 교수님과 함께 만들어가고 싶습니다.</b>
     </p>
 
-    <div class="continue">TO BE CONTINUED...</div>
+    <div class="continue">TO BE CONTINUED<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cursor" aria-hidden="true"></span></div>
 
     <footer>
       From Bedside to Beyond · 김민지, Oncology MSL<br>
@@ -621,5 +779,53 @@
     </footer>
   </section>
 </main>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var finalEl = document.getElementById('final');
+  var pctEl = document.getElementById('pct');
+  var bar = document.getElementById('bar');
+  var TARGET = 29;
+
+  function setPct(v){
+    pctEl.textContent = Math.round(v);
+    bar.style.width = v + '%';
+  }
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 모션을 줄인 설정이거나 구형 브라우저면: 애니메이션 없이 29% 완성 화면 그대로 */
+  if (reduce || !('IntersectionObserver' in window)) { setPct(TARGET); return; }
+
+  root.classList.add('js');
+  setPct(0);
+
+  /* MAGICAL 글자 타일: 화면에 들어오면 차례로 등장 */
+  var letters = document.querySelector('.ac-letters');
+  if (letters) {
+    var io1 = new IntersectionObserver(function(es){
+      if (es[0].isIntersecting) { letters.classList.add('in'); io1.disconnect(); }
+    }, {threshold: .6});
+    io1.observe(letters);
+  }
+
+  /* 마지막 장: 화면에 들어오면 0% → 29% 로딩 시작 */
+  var io2 = new IntersectionObserver(function(es){
+    if (!es[0].isIntersecting) return;
+    io2.disconnect();
+    finalEl.classList.add('is-loading');
+    var t0 = null, DUR = 2600;
+    function step(ts){
+      if (t0 === null) t0 = ts;
+      var p = Math.min((ts - t0) / DUR, 1);
+      setPct(TARGET * (1 - Math.pow(1 - p, 3)));   // 처음엔 빠르게, 끝으로 갈수록 느리게
+      if (p < 1) requestAnimationFrame(step);
+      else finalEl.classList.add('is-done');
+    }
+    requestAnimationFrame(step);
+  }, {threshold: .35});
+  io2.observe(finalEl);
+})();
+</script>
 </body>
 </html>
