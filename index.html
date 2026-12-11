@@ -483,6 +483,8 @@
       letter-spacing:.18em;
     }
     .final-copy{text-wrap:balance}
+    .final-copy p{margin:0}
+    .final-copy p + p{margin-top:1.75em}
 
     /* 점 세 개가 순서대로 깜빡이는 "..." */
     .dots i{
@@ -538,19 +540,24 @@
       border-top-color:var(--accent);
     }
 
-    /* 마지막 장은 "한 번에 하나만" 움직인다 (순서대로):
-       ① 막대가 0 → 29% 차오름(JS)  ② 로딩 항목이 위에서부터 하나씩 체크됨  ③ TO BE CONTINUED 등장  ④ 마지막 항목의 스피너만 계속 돎
-       ※ 점 세 개·loading… 깜빡임·커서는 멈춰 둔 상태라 동시에 움직이는 것이 없다 */
+    /* 마지막 장: 위에서부터 한 줄씩 천천히 나타난다 (타이밍은 맨 아래 스크립트의 숫자만 고치면 됨)
+       STILL LOADING → 제목(From Bedside to Beyond. 김민지 MSL) → 막대가 차오름 + 29% loaded → 로딩 항목이 하나씩
+       → "아직 배우고…" → "다음 이야기는…" → TO BE CONTINUED. 이후엔 마지막 항목의 스피너만 계속 돈다 */
+    .js .final .seq{
+      opacity:0;
+      transform:translateY(12px);
+      transition:opacity .6s ease, transform .6s ease;
+    }
+    .js .final .seq.slow{transition:opacity 1.8s ease, transform 1.8s ease}      /* "다음 이야기는…", TO BE CONTINUED만 천천히 */
+    .js .final .seq.in{opacity:1;transform:none}
     .js .load-log li{opacity:0;transform:translateY(8px)}
-    .js .final .continue{opacity:0}
-    .final.is-done .continue{opacity:1;transition:opacity .8s ease}
     .final.is-logging .load-log li{
-      animation:rise .5s ease forwards;
-      animation-delay:calc(.2s + var(--i)*.55s);
+      animation:rise .4s ease forwards;
+      animation-delay:calc(.15s + var(--i)*.45s);
     }
     .final.is-logging .st.ok{
-      animation:okpop .4s cubic-bezier(.2,1.4,.4,1) both;
-      animation-delay:calc(.3s + var(--i)*.55s);
+      animation:okpop .3s cubic-bezier(.2,1.4,.4,1) both;
+      animation-delay:calc(.3s + var(--i)*.45s);
     }
     @keyframes rise{to{opacity:1;transform:none}}
     @keyframes okpop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
@@ -1223,24 +1230,24 @@
   </section>
 
   <section class="final" id="final">
-    <small>STILL LOADING<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></small>
-    <div class="loaded"><span class="who"><span class="tag"><span class="nb">From Bedside</span> <span class="nb">to Beyond.</span></span><span class="name">김민지 MSL</span></span></div>
-    <div class="progress" role="progressbar" aria-label="29 percent loaded" aria-valuemin="0" aria-valuemax="100" aria-valuenow="29"><span id="bar"></span></div>
-    <p class="pct-cap"><span class="num" id="pct">29</span>% loaded</p>
+    <small class="seq" data-s="1">STILL LOADING<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></small>
+    <div class="loaded seq" data-s="2"><span class="who"><span class="tag"><span class="nb">From Bedside</span> <span class="nb">to Beyond.</span></span><span class="name">김민지 MSL</span></span></div>
+    <div class="progress seq" data-s="3" role="progressbar" aria-label="29 percent loaded" aria-valuemin="0" aria-valuemax="100" aria-valuenow="29"><span id="bar"></span></div>
+    <p class="pct-cap seq" data-s="3"><span class="num" id="pct">29</span>% loaded</p>
 
-    <ul class="load-log" aria-label="로딩 현황">
+    <ul class="load-log seq" data-s="4" aria-label="로딩 현황">
       <li style="--i:0"><span class="st ok"></span><span class="tx">Bedside · 임상 5년</span><em>loaded</em></li>
       <li style="--i:1"><span class="st ok"></span><span class="tx">Medical Affairs · MSL</span><em>loaded</em></li>
       <li style="--i:2"><span class="st ok"></span><span class="tx">Global · 23 Countries</span><em>loaded</em></li>
       <li style="--i:3" class="now"><span class="st spin"></span><span class="tx">Next chapter · with you</span><em>loading…</em></li>
     </ul>
 
-    <p class="final-copy">
-      아직 배우고, 연결하고, 성장할 이야기가 많이 남아 있습니다.<br><br>
-      <b>다음 이야기는 교수님과 함께 만들어가고 싶습니다.</b>
-    </p>
+    <div class="final-copy">
+      <p class="seq" data-s="5">아직 배우고, 연결하고, 성장할 이야기가 많이 남아 있습니다.</p>
+      <p class="seq slow" data-s="6"><b>다음 이야기는 교수님과 함께 만들어가고 싶습니다.</b></p>
+    </div>
 
-    <div class="continue">TO BE CONTINUED<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="continue seq slow" data-s="7">TO BE CONTINUED<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
   </section>
 </main>
 
@@ -1297,19 +1304,28 @@
   }, {threshold: .15, rootMargin: '0px 0px -6% 0px'});
   document.querySelectorAll('[data-rv]').forEach(function(n){ io3.observe(n); });
 
-  /* 마지막 장: 화면에 들어오면 한 번에 하나씩 순서대로 진행
-     ① 막대가 0 → 29%로 차오름  ② 로딩 항목이 하나씩 체크됨  ③ TO BE CONTINUED 등장 (이후엔 마지막 스피너만 돎)
-     화면을 벗어났다가 다시 들어오면 처음부터 다시 보여줌 */
-  var FILL = 2400, GAP = 300, LOG_TIME = 2600;
+  /* 마지막 장: 화면에 들어오면 위에서부터 한 줄씩 나타남 (밀리초, 1000 = 1초)
+       0.0초  STILL LOADING
+       0.5초  From Bedside to Beyond. / 김민지 MSL
+       1.1초  막대 + 29% loaded (막대는 FILL 동안 차오름)
+       그 뒤  로딩 상자가 첫 줄과 함께 나타나고, 항목 4줄이 하나씩
+       그 뒤  "아직 배우고, …" → (천천히) "다음 이야기는 …" → (천천히) TO BE CONTINUED
+     빠르게/느리게 하려면 아래 숫자만 바꾸면 됨. 화면을 벗어났다가 다시 들어오면 처음부터 다시 보여줌 */
+  var T_HEAD = 500, T_BAR = 1100, FILL = 1700, GAP_LOG = 200, LOG_STEP = 450, LOG_COUNT = 4,
+      GAP_P1 = 700, GAP_P2 = 1400, GAP_END = 2000;
   var raf = 0, timers = [], t0 = 0;
 
+  function showStep(n){
+    finalEl.querySelectorAll('[data-s="' + n + '"]').forEach(function(el){ el.classList.add('in'); });
+  }
   function clearAll(){
     cancelAnimationFrame(raf);
     timers.forEach(clearTimeout); timers = [];
   }
   function resetFinal(){
     clearAll();
-    finalEl.classList.remove('is-logging', 'is-done');
+    finalEl.classList.remove('is-logging');
+    finalEl.querySelectorAll('.seq.in').forEach(function(el){ el.classList.remove('in'); });
     setPct(0);
     bar.style.opacity = 0;
   }
@@ -1322,12 +1338,17 @@
     if (p < 1) raf = requestAnimationFrame(fillFrame);
     else { setPct(TARGET); bar.style.opacity = 1; }
   }
+  function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
   function playFinal(){
     resetFinal();
-    t0 = 0;
-    raf = requestAnimationFrame(fillFrame);                                                                   // ① 막대
-    timers.push(setTimeout(function(){ finalEl.classList.add('is-logging'); }, FILL + GAP));                  // ② 항목 체크
-    timers.push(setTimeout(function(){ finalEl.classList.add('is-done'); }, FILL + GAP + LOG_TIME));          // ③ TO BE CONTINUED
+    var t = 0;
+    showStep(1);
+    t = T_HEAD;  at(t, function(){ showStep(2); });
+    t = T_BAR;   at(t, function(){ showStep(3); t0 = 0; raf = requestAnimationFrame(fillFrame); });
+    t += FILL + GAP_LOG;  at(t, function(){ showStep(4); finalEl.classList.add('is-logging'); });   // 상자 + 첫 줄이 함께
+    t += LOG_COUNT * LOG_STEP + GAP_P1;  at(t, function(){ showStep(5); });
+    t += GAP_P2;  at(t, function(){ showStep(6); });
+    t += GAP_END; at(t, function(){ showStep(7); });
   }
 
   resetFinal();
