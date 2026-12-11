@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6FBF9">
+  <!-- 오프닝(MINJI.zip 폴더 화면)은 JS가 켜진 경우에만 보입니다 -->
+  <script>try{document.documentElement.classList.add('has-intro','locked')}catch(e){}</script>
+
+  <title>MINJI.zip | 김민지, MSL</title>
+  <meta name="description" content="From Bedside to Beyond. 환자의 곁에서 시작해 더 많은 환자의 내일을 고민하는 MSL 김민지의 모바일 자기소개 페이지입니다.">
+
+  <!-- 공개 배포 시 아래 URL만 실제 주소로 바꾸면 됩니다. -->
+  <link rel="canonical" href="https://rlaalswl717-lab.github.io/MINJI_zip/">
+  <!-- 글씨체: Pretendard(한글·영문이 또렷한 웹폰트). 못 불러오면 기기 기본 폰트로 자동 대체 -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MINJI.zip | From Bedside to Beyond">
+  <meta property="og:description" content="Clinical · Life Science · Global · AI · Investor · Active · Music">
+  <meta property="og:url" content="https://rlaalswl717-lab.github.io/MINJI_zip/">
+
+  <style>
+    :root{
+      --bg:#F6FBF9;
+      --paper:#FFFFFF;
+      --ink:#163D35;
+      --muted:#6C817B;
+      --accent:#238A72;
+      --accent-2:#76C6AE;
+      --soft:#E7F5F0;
+      --line:#DFECE7;
+      --shadow:0 10px 30px rgba(18,72,59,.07);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at 85% 6%, rgba(118,198,174,.18), transparent 28%),
+        linear-gradient(180deg,#F4FBF8 0%,#FFFFFF 38%,#F6FBF9 100%);
+      color:var(--ink);
+      font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo",
+                  "Noto Sans KR","Malgun Gothic",Arial,sans-serif;
+      -webkit-font-smoothing:antialiased;
+      word-break:keep-all;
+    }
+
+    main{
+      width:min(100%,720px);
+      margin:0 auto;
+      padding:0 18px 72px;
+    }
+
+    .hero{
+      min-height:92svh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:46px 4px 28px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      width:max-content;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border:1px solid #D8EBE5;
+      border-radius:999px;
+      background:rgba(255,255,255,.76);
+      color:var(--accent);
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.08em;
+      backdrop-filter:blur(10px);
+    }
+
+    h1{
+      margin:18px 0 8px;
+      font-size:clamp(48px,13vw,72px);
+      line-height:.98;
+      letter-spacing:-.055em;
+    }
+
+    /* 첫 화면 핵심 문구 2개: 한눈에 보이도록 크고 굵게 */
+    .hero-sub{
+      margin:20px 0 0;
+      color:var(--accent);
+      font-size:clamp(34px,10.4vw,58px);
+      line-height:1.08;
+      font-weight:900;
+      letter-spacing:-.045em;
+    }
+    .hero-sub .ln{display:block}
+    @supports ((-webkit-background-clip:text) or (background-clip:text)){
+      .hero-sub{
+        background:linear-gradient(100deg,#176F59 0%,#2A9D80 38%,#6FD3B5 50%,#2A9D80 62%,#176F59 100%);
+        background-size:260% 100%;
+        background-position:100% 0;
+        -webkit-background-clip:text;
+        background-clip:text;
+        -webkit-text-fill-color:transparent;
+        color:transparent;
+      }
+    }
+
+    .hero-copy{
+      margin:26px 0 0;
+      padding:2px 0 2px 16px;
+      border-left:5px solid var(--accent);
+      color:var(--ink);
+      font-size:clamp(16px,4.7vw,24px);
+      font-weight:600;
+      line-height:1.62;
+      letter-spacing:-.02em;
+    }
+    .hero-copy .ln{display:block}
+    .hero-copy .big{font-size:1.2em;font-weight:900;line-height:1.45}
+    .hero-copy mark{
+      color:inherit;
+      font-weight:900;
+      padding:0 3px;
+      margin:0 -3px;
+      background:linear-gradient(transparent 58%,#BFE9DA 58%) no-repeat 0 0 / 100% 100%;
+      transition:background-size .9s ease 3.7s;   /* 소개 문단이 나타난 뒤에 형광펜이 그어짐 */
+    }
+    .has-intro:not(.revealed) .hero-copy mark{background-size:0% 100%}
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:24px;
+    }
+
+    .chip{
+      padding:8px 11px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:#fff;
+      font-size:12px;
+      font-weight:800;
+      box-shadow:0 5px 14px rgba(18,72,59,.035);
+    }
+
+    .scroll{
+      margin-top:34px;
+      color:#90A39E;
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.16em;
+    }
+
+    section{
+      padding:54px 0;
+      border-top:1px solid var(--line);
+    }
+
+    .section-kicker{
+      margin:0 0 8px;
+      color:var(--accent);
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:.16em;
+    }
+
+    h2{
+      margin:0 0 12px;
+      font-size:clamp(28px,7vw,38px);
+      line-height:1.15;
+      letter-spacing:-.045em;
+    }
+
+    .section-lead{
+      margin:0 0 24px;
+      color:#4F6E67;
+      font-size:15px;
+      line-height:1.7;
+    }
+
+    .story-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+    }
+
+    .story-card{
+      position:relative;
+      overflow:hidden;
+      padding:18px 18px 17px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.88);
+      box-shadow:var(--shadow);
+    }
+
+    .story-card::after{
+      content:"";
+      position:absolute;
+      right:-24px;
+      top:-24px;
+      width:84px;
+      height:84px;
+      border-radius:50%;
+      background:var(--soft);
+      z-index:0;
+    }
+
+    .story-card>*{position:relative;z-index:1}
+    .story-icon{font-size:26px}
+    .story-card h3{
+      margin:8px 0 4px;
+      font-size:18px;
+      letter-spacing:-.025em;
+    }
+    .story-card p{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.65;
+    }
+
+    .goal{
+      padding:22px;
+      border-radius:24px;
+      background:linear-gradient(135deg,#E8F6F1,#F8FCFA);
+      border:1px solid #D7EDE5;
+    }
+
+    .goal-words{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px 10px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
+      color:var(--deep, #0D5648);
+      font-size:clamp(15px,4.8vw,18px);
+      font-weight:900;
+      letter-spacing:-.02em;
+    }
+
+    .dot{color:var(--accent-2)}
+
+    .goal p{
+      margin:0;
+      text-align:center;
+      color:#315A50;
+      font-size:15px;
+      line-height:1.7;
+    }
+
+    /* One goal 문구: 의미 단위 4줄. 폭이 좁은 폰에서도 줄이 어색하게 끊기지 않도록 글자 크기를 폭에 맞춰 조절 */
+    .goal .goal-copy{font-size:clamp(13.5px,3.9vw,15px)}
+    .goal-copy .ln{display:block;text-wrap:balance}
+    .nb{white-space:nowrap}
+
+    .journey{
+      margin-top:18px;
+      display:grid;
+      gap:9px;
+    }
+
+    .journey-row{
+      display:grid;
+      grid-template-columns:42px 1fr;
+      gap:12px;
+      align-items:center;
+      padding:14px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+    }
+    .journey-row .ico{
+      display:grid;
+      place-items:center;
+      width:42px;height:42px;
+      border-radius:14px;
+      background:var(--soft);
+      font-size:21px;
+    }
+    .journey-row b{
+      display:block;
+      font-size:15px;
+      margin-bottom:2px;
+    }
+    .journey-row small{
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.45;
+    }
+
+    .keywords-head{
+      margin-bottom:18px;
+    }
+
+    .keywords-title{
+      margin:0;
+      font-size:31px;
+      line-height:1.15;
+      letter-spacing:-.04em;
+    }
+
+    .keywords-sub{
+      margin:8px 0 0;
+      color:var(--accent);
+      font-weight:850;
+      font-size:15px;
+    }
+
+    /* 7개 키워드 앞글자 → MAGICAL */
+    .acronym{margin:0 0 20px}
+    .ac-letters{
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:6px;
+    }
+    .ac-letters i{
+      display:grid;
+      place-items:center;
+      aspect-ratio:1;
+      border-radius:13px;
+      background:linear-gradient(145deg,var(--accent),var(--accent-2));
+      color:#fff;
+      font-style:normal;
+      font-size:clamp(18px,6.4vw,28px);
+      font-weight:900;
+      box-shadow:0 6px 14px rgba(35,138,114,.22);
+    }
+    .ac-cap{
+      margin:12px 0 0;
+      color:#4F6E67;
+      font-size:13px;
+      line-height:1.5;
+      text-align:center;
+    }
+    .ac-cap b{color:var(--accent);letter-spacing:.06em}
+    .kw-name .ini{color:var(--accent)}
+
+    @media (prefers-reduced-motion:no-preference){
+      .js .ac-letters i{opacity:0;transform:translateY(10px) scale(.85)}
+      .js .ac-letters.in i{animation:pop .5s cubic-bezier(.2,.9,.3,1.3) forwards;animation-delay:calc(var(--n)*.09s)}
+    }
+    @keyframes pop{to{opacity:1;transform:none}}
+
+    .keyword-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+
+    details.keyword{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+      box-shadow:0 5px 16px rgba(18,72,59,.04);
+      overflow:hidden;
+    }
+
+    details.keyword summary{
+      list-style:none;
+      cursor:pointer;
+      padding:15px;
+      min-height:118px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      user-select:none;
+    }
+
+    details.keyword summary::-webkit-details-marker{display:none}
+
+    .kw-icon{font-size:24px}
+    .kw-name{
+      display:block;
+      margin-top:8px;
+      font-size:16px;
+      font-weight:900;
+      letter-spacing:-.025em;
+    }
+    .kw-short{
+      display:block;
+      margin-top:4px;
+      color:var(--muted);
+      font-size:11.5px;
+      line-height:1.4;
+    }
+    .tap{
+      display:block;
+      margin-top:9px;
+      color:#98AAA5;
+      font-size:10px;
+      font-weight:800;
+      letter-spacing:.06em;
+    }
+
+    .kw-more{
+      padding:0 15px 15px;
+      border-top:1px solid #EDF3F1;
+      color:#4E6D66;
+      font-size:12px;
+      line-height:1.65;
+    }
+    .kw-more p{margin:12px 0 0}
+
+    .conversation{
+      margin-top:16px;
+      padding:16px 17px;
+      border:1px dashed #CFE5DE;
+      border-radius:18px;
+      color:#4A6A62;
+      font-size:13px;
+      line-height:1.6;
+      background:rgba(255,255,255,.65);
+    }
+    .conversation b{color:var(--accent)}
+
+    .final{
+      min-height:82svh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      text-align:center;
+    }
+    .final small{
+      color:var(--accent);
+      font-weight:900;
+      letter-spacing:.14em;
+    }
+    .loaded{
+      margin:10px 0 0;
+      font-size:clamp(38px,10vw,54px);
+      line-height:1.05;
+      font-weight:900;
+      letter-spacing:-.03em;
+    }
+    /* 로딩 막대: 회색 트랙 위에서 초록색이 왼쪽(0)부터 29%까지 차오른다.
+       겹쳐 자르는 레이어(overflow:hidden)나 transform 없이 단색 하나로만 그려서 어떤 기기에서도 안 사라지게 함 */
+    .progress{
+      width:min(92%,430px);
+      height:14px;
+      margin:20px auto 18px;
+      background:#DCE9E5;
+      border-radius:999px;
+      box-shadow:inset 0 1px 2px rgba(18,72,59,.10);
+    }
+    .progress span{
+      display:block;
+      width:29%;
+      height:100%;
+      border-radius:999px;
+      background:#238A72;                       /* 줄무늬·그라데이션 없는 초록 단색 */
+      box-shadow:0 0 10px rgba(35,138,114,.40);
+    }
+    .loaded .who{display:block;line-height:1.14}
+    .loaded .tag{display:block;font-size:.64em;font-weight:800;letter-spacing:-.02em;color:#2B4A42}
+    .loaded .name{display:block;margin-top:.08em;font-size:.98em;font-weight:900;letter-spacing:-.03em;color:var(--accent)}
+    .loaded .nb{white-space:nowrap}
+    .pct-cap{
+      margin:-4px 0 22px;
+      color:var(--accent);
+      font:800 15px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,"Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR",monospace;
+      letter-spacing:.02em;
+    }
+    .pct-cap .num{font-variant-numeric:tabular-nums}
+    .final-copy{
+      margin:0 auto;
+      max-width:500px;
+      color:#46675F;
+      font-size:15px;
+      line-height:1.75;
+    }
+    .final-copy b{color:var(--ink)}
+    .continue{
+      margin-top:20px;
+      color:var(--accent);
+      font-size:13px;
+      font-weight:900;
+      letter-spacing:.18em;
+    }
+    .final-copy{text-wrap:balance}
+
+    /* 점 세 개가 순서대로 깜빡이는 "..." */
+    .dots i{
+      display:inline-block;
+      width:3px;height:3px;
+      margin-left:3px;
+      border-radius:50%;
+      background:currentColor;
+    }
+
+    /* 로딩 현황 로그 */
+    .load-log{
+      list-style:none;
+      margin:0 auto 24px;
+      padding:4px 16px;
+      width:min(92%,430px);
+      text-align:left;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:rgba(255,255,255,.82);
+      box-shadow:0 5px 16px rgba(18,72,59,.04);
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Apple SD Gothic Neo","Noto Sans KR",monospace;
+      font-size:12.5px;
+    }
+    .load-log li{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:11px 0;
+      border-bottom:1px dashed #E3EFEA;
+      color:#3E6258;
+    }
+    .load-log li:last-child{border-bottom:0}
+    .load-log .tx{flex:1;min-width:0}
+    .load-log em{font-style:normal;color:#93A7A1;font-size:11.5px}
+    .load-log .now{color:var(--ink);font-weight:700}
+    .load-log .now em{color:var(--accent)}
+
+    .st{flex:none;width:14px;height:14px;border-radius:50%}
+    .st.ok{position:relative;background:var(--accent)}
+    .st.ok::after{
+      content:"";
+      position:absolute;
+      left:4.5px;top:2px;
+      width:3px;height:6px;
+      border:solid #fff;
+      border-width:0 2px 2px 0;
+      transform:rotate(45deg);
+    }
+    .st.spin{
+      box-sizing:border-box;
+      border:2px solid #CFE5DE;
+      border-top-color:var(--accent);
+    }
+
+    /* 마지막 장은 "한 번에 하나만" 움직인다 (순서대로):
+       ① 막대가 0 → 29% 차오름(JS)  ② 로딩 항목이 위에서부터 하나씩 체크됨  ③ TO BE CONTINUED 등장  ④ 마지막 항목의 스피너만 계속 돎
+       ※ 점 세 개·loading… 깜빡임·커서는 멈춰 둔 상태라 동시에 움직이는 것이 없다 */
+    .js .load-log li{opacity:0;transform:translateY(8px)}
+    .js .final .continue{opacity:0}
+    .final.is-done .continue{opacity:1;transition:opacity .8s ease}
+    .final.is-logging .load-log li{
+      animation:rise .5s ease forwards;
+      animation-delay:calc(.2s + var(--i)*.55s);
+    }
+    .final.is-logging .st.ok{
+      animation:okpop .4s cubic-bezier(.2,1.4,.4,1) both;
+      animation-delay:calc(.3s + var(--i)*.55s);
+    }
+    @keyframes rise{to{opacity:1;transform:none}}
+    @keyframes okpop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+
+    @media (prefers-reduced-motion:no-preference){
+      .st.spin{animation:spin .8s linear infinite}
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+
+    @media (min-width:560px){
+      .story-grid{grid-template-columns:repeat(3,1fr)}
+      details.keyword summary{min-height:126px}
+    }
+
+    @media (max-width:420px){
+      .goal{padding:22px 16px}
+    }
+
+    @media (max-width:380px){
+      .keyword-grid{grid-template-columns:1fr}
+      details.keyword summary{min-height:auto}
+    }
+
+    /* =====================================================
+       오프닝: MINJI.zip 폴더 → 클릭하면 흰색 반짝임과 함께 첫 화면이 열림
+       ===================================================== */
+    .intro,.sparkles{display:none}
+    .has-intro.locked,.has-intro.locked body{overflow:hidden}
+
+    .has-intro .sparkles{
+      display:block;
+      position:fixed;inset:0;
+      z-index:101;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .has-intro .intro{
+      display:grid;
+      place-content:center;
+      justify-items:center;
+      gap:16px;
+      position:fixed;inset:0;
+      z-index:100;
+      overflow:hidden;
+      cursor:pointer;
+      -webkit-tap-highlight-color:transparent;
+      background:
+        radial-gradient(ellipse 70% 45% at 18% 0%,rgba(255,244,176,.62),transparent 70%),
+        radial-gradient(ellipse 60% 50% at 88% 100%,rgba(118,198,174,.38),transparent 70%),
+        linear-gradient(162deg,#123F34 0%,#1B6552 46%,#2B8A70 100%);
+    }
+
+    /* 숲에 햇빛이 드는 느낌의 배경 */
+    .intro-bg{position:absolute;inset:0;pointer-events:none}
+    .intro-bg .ray{
+      position:absolute;top:-12%;
+      width:22vmax;height:135%;
+      transform-origin:top center;
+      background:linear-gradient(180deg,rgba(255,246,190,.30),rgba(255,246,190,0) 75%);
+      filter:blur(10px);
+    }
+    .intro-bg .r1{left:4%;transform:rotate(16deg)}
+    .intro-bg .r2{left:30%;transform:rotate(11deg);opacity:.7}
+    .intro-bg .r3{left:56%;transform:rotate(6deg);opacity:.5}
+    .intro-bg .bk{
+      position:absolute;border-radius:50%;
+      background:radial-gradient(circle,rgba(255,255,225,.5),rgba(255,255,225,0) 70%);
+    }
+
+    .folder-btn{
+      position:relative;
+      appearance:none;-webkit-appearance:none;
+      border:0;background:transparent;
+      font:inherit;color:#fff;
+      cursor:pointer;
+      display:grid;justify-items:center;gap:10px;
+      padding:16px 24px 12px;
+      border-radius:14px;
+      transition:background .2s ease;
+    }
+    .folder-btn:hover{background:rgba(255,255,255,.14)}
+    .folder-btn:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:3px}
+    .folder-btn::before{            /* 클릭을 유도하는 은은한 파동 */
+      content:"";
+      position:absolute;left:50%;top:42%;
+      width:170%;aspect-ratio:1;
+      border-radius:50%;
+      border:2px solid rgba(255,255,255,.55);
+      transform:translate(-50%,-50%) scale(.45);
+      opacity:0;
+      pointer-events:none;
+    }
+    .folder{
+      width:clamp(124px,36vw,176px);height:auto;
+      filter:drop-shadow(0 12px 18px rgba(0,0,0,.28));
+    }
+    .folder-name{
+      font-size:clamp(15px,4.3vw,18px);
+      font-weight:700;
+      letter-spacing:.01em;
+      text-shadow:0 1px 5px rgba(0,0,0,.6);
+    }
+    .intro-hint{
+      margin:8px 0 0;
+      color:rgba(255,255,255,.92);
+      font-size:13px;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-shadow:0 1px 6px rgba(0,0,0,.45);
+    }
+    .intro-hint .h-touch{display:none}
+    @media (hover:none){
+      .intro-hint .h-mouse{display:none}
+      .intro-hint .h-touch{display:inline}
+    }
+    .pointer{display:inline-block;margin-left:4px}
+
+    .intro .flash{
+      position:absolute;inset:0;
+      pointer-events:none;
+      opacity:0;
+      background:radial-gradient(circle at 50% 46%,#fff 0,#fff 30%,rgba(255,255,255,0) 78%);
+    }
+
+    /* 반짝이: 하얗고 동그란 작은 빛이 잔잔히 떠올랐다 사라짐.
+       밝은 첫 화면 위에서도 하얀 점이 보이도록 아주 옅은 그림자 테두리만 둠 */
+    .sp{
+      position:absolute;
+      opacity:0;
+      transform:scale(.4);
+      border-radius:50%;
+      background:#fff;
+      box-shadow:0 0 6px 2px rgba(255,255,255,.9), 0 0 0 .7px rgba(70,120,105,.22), 0 1px 4px rgba(30,90,75,.2);
+      animation-name:twinkle;
+      animation-timing-function:ease-in-out;
+      animation-iteration-count:1;
+      animation-fill-mode:both;
+      animation-duration:3s;
+    }
+    @keyframes twinkle{
+      0%{opacity:0;transform:translateY(5px) scale(.4)}
+      40%{opacity:.9;transform:translateY(0) scale(1)}
+      100%{opacity:0;transform:translateY(-12px) scale(.7)}
+    }
+
+    /* 클릭했을 때: 폴더가 빛나며 커지고 → 하얀 빛이 퍼지고 → 첫 화면이 나타남 */
+    .intro.opening{pointer-events:none;animation:introOut 1.5s ease forwards}
+    .intro.opening .folder-btn{animation:folderOpen .8s cubic-bezier(.3,.7,.2,1) forwards}
+    .intro.opening .flash{animation:flash 1.1s ease-out .12s forwards}
+    .intro.opening .intro-hint{opacity:0;transition:opacity .25s}
+    @keyframes introOut{0%,40%{opacity:1}100%{opacity:0}}
+    @keyframes folderOpen{
+      0%{transform:scale(1);filter:none}
+      60%{transform:scale(1.28);opacity:1;filter:drop-shadow(0 0 26px #fff) brightness(1.15)}
+      100%{transform:scale(1.7);opacity:0;filter:drop-shadow(0 0 56px #fff) brightness(1.5)}
+    }
+    @keyframes flash{
+      0%{opacity:0;transform:scale(.4)}
+      50%{opacity:1;transform:scale(1.5)}
+      100%{opacity:1;transform:scale(2.6)}
+    }
+
+    /* 첫 화면 요소가 하나씩 떠오름 */
+    /* 등장 순서(첫 화면이 열린 뒤 몇 초째에 나오는지):
+       1) NICE TO MEET YOU → 2) From Bedside to Beyond → 3) 소개 문단 → 4) 칩(RN, NCLEX-RN…) 하나씩 → 5) SCROLL TO OPEN → 6) ↓ 화살표
+       시간을 바꾸고 싶으면 아래 --t 값만 고치면 됩니다. */
+    .hero > *{transition:opacity .5s ease}
+    .has-intro:not(.revealed) .hero > *{opacity:0}
+    .has-intro:not(.revealed) .chip{opacity:0}
+    .hero > :nth-child(1){--t:1s}
+    .hero > :nth-child(2){--t:2s}
+    .hero > :nth-child(3){--t:3.1s}
+    .hero > :nth-child(4){--t:4.2s}
+    .hero > :nth-child(5){--t:5.5s}
+    .chips .chip:nth-child(1){--i:0}
+    .chips .chip:nth-child(2){--i:1}
+    .chips .chip:nth-child(3){--i:2}
+    .chips .chip:nth-child(4){--i:3}
+    .chips .chip:nth-child(5){--i:4}
+    .scroll .arrow{display:inline-block}
+    @keyframes heroIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+    @keyframes shine{to{background-position:0% 0}}
+    @keyframes arrowDown{
+      0%{opacity:0;transform:translateY(-7px)}
+      30%{opacity:1;transform:translateY(0)}
+      75%{opacity:1;transform:translateY(6px)}
+      100%{opacity:0;transform:translateY(11px)}
+    }
+
+    @media (prefers-reduced-motion:no-preference){
+      .has-intro.revealed .hero > *{
+        animation:heroIn .9s cubic-bezier(.2,.8,.2,1) both;
+        animation-delay:var(--t,0s);
+      }
+      .has-intro.revealed .hero > .chips{animation:none}       /* 칩 묶음은 그대로 두고 칩을 하나씩 */
+      .has-intro.revealed .chip{
+        animation:heroIn .7s cubic-bezier(.2,.8,.2,1) both;
+        animation-delay:calc(var(--t,4.2s) + var(--i,0)*.15s);
+      }
+      .hero-sub{animation:shine 6s ease-in-out infinite alternate}
+      .has-intro.revealed .hero > .hero-sub{
+        animation:heroIn .9s cubic-bezier(.2,.8,.2,1) both, shine 6s ease-in-out infinite alternate;
+        animation-delay:var(--t,0s), calc(var(--t,0s) + .9s);
+      }
+      .scroll{--arrow-delay:0s}
+      .has-intro.revealed .scroll{--arrow-delay:calc(var(--t,0s) + .8s)}
+      .scroll .arrow{animation:arrowDown 1.6s ease-in-out infinite both;animation-delay:var(--arrow-delay,0s)}
+      .folder{animation:bob 3.2s ease-in-out infinite}
+      .folder-btn::before{animation:pulse 2.6s ease-out infinite}
+      .pointer{animation:tap 1.4s ease-in-out infinite}
+    }
+    /* 01·02·03 섹션: 스크롤해서 보일 때 1단계(제목) → 2단계(카드·내용) 순서로 나타남.
+       data-rv="1"/"2"가 단계, .rv-stagger는 안의 카드가 하나씩 이어서 나옴 */
+    .js .rv,
+    .js .rv-stagger > *{
+      opacity:0;
+      transform:translateY(22px);
+      transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1);
+      transition-delay:calc(var(--n,0)*.14s);
+    }
+    .js .rv.rv-in,
+    .js .rv-stagger.rv-in > *{opacity:1;transform:none}
+    .rv-stagger > :nth-child(1){--n:0}
+    .rv-stagger > :nth-child(2){--n:1}
+    .rv-stagger > :nth-child(3){--n:2}
+    .rv-stagger > :nth-child(4){--n:3}
+    .rv-stagger > :nth-child(5){--n:4}
+    .rv-stagger > :nth-child(6){--n:5}
+    .rv-stagger > :nth-child(7){--n:6}
+
+    @keyframes bob{50%{transform:translateY(-7px)}}
+    @keyframes pulse{0%{opacity:.7;transform:translate(-50%,-50%) scale(.45)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+    @keyframes tap{50%{transform:translateY(-5px)}}
+
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .hero > *{transition:opacity .5s ease calc(var(--t,0s)*.5)}   /* 움직임 없이 투명도만, 순서는 유지 */
+      .intro.opening{animation:introFade .5s ease forwards}
+      .intro.opening .folder-btn,.intro.opening .flash{animation:none}
+    }
+    @keyframes introFade{to{opacity:0}}
+  
+    /* 배경음악: 폴더를 탭하면 서서히 커지며 시작, 오른쪽 위 버튼으로 끄고 켜기.
+       소리가 막히는 기기에서는 작은 재생 화면이 아래에 떠서 직접 눌러 재생할 수 있다 */
+    .bgm-btn{
+      position:fixed;
+      top:max(12px,env(safe-area-inset-top));
+      right:12px;
+      z-index:90;
+      width:42px;height:42px;
+      display:grid;place-items:center;
+      padding:0;
+      border:1px solid var(--line);
+      border-radius:50%;
+      background:rgba(255,255,255,.9);
+      -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+      box-shadow:0 6px 16px rgba(18,72,59,.14);
+      font-size:19px;line-height:1;
+      cursor:pointer;
+      opacity:0;pointer-events:none;
+      transition:opacity .6s ease .4s;
+    }
+    .bgm-btn[hidden]{display:none}
+    html:not(.has-intro) .bgm-btn,
+    html.revealed .bgm-btn{opacity:1;pointer-events:auto}
+    .bgm-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+    .bgm{
+      position:fixed;left:50%;bottom:16px;z-index:95;
+      width:1px;height:1px;overflow:hidden;opacity:.01;pointer-events:none;
+      transform:translateX(-50%);
+    }
+    .bgm-frame{width:200px;height:200px;border-radius:16px;overflow:hidden;background:#000}
+    .bgm-tip{display:none}
+    .bgm.show{width:200px;height:auto;overflow:visible;opacity:1;pointer-events:auto}
+    .bgm.show .bgm-frame{box-shadow:0 12px 30px rgba(18,72,59,.28)}
+    .bgm.show .bgm-tip{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      margin-bottom:8px;padding:8px 8px 8px 12px;
+      border-radius:999px;background:rgba(255,255,255,.96);
+      box-shadow:0 6px 16px rgba(18,72,59,.16);
+      color:var(--ink);font-size:12px;font-weight:700;
+    }
+    .bgm-tip button{
+      flex:none;width:24px;height:24px;padding:0;border:0;border-radius:50%;
+      background:#E8F2EF;color:#46675F;font-size:12px;line-height:1;cursor:pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ===== 오프닝: MINJI.zip 폴더. 클릭(탭)하면 흰색 반짝임과 함께 첫 화면이 열립니다 ===== -->
+<div class="intro" id="intro">
+  <div class="intro-bg" aria-hidden="true">
+    <i class="ray r1"></i><i class="ray r2"></i><i class="ray r3"></i>
+    <i class="bk" style="left:6%;top:64%;width:110px;height:110px"></i>
+    <i class="bk" style="left:70%;top:12%;width:150px;height:150px"></i>
+    <i class="bk" style="left:78%;top:70%;width:80px;height:80px"></i>
+    <i class="bk" style="left:22%;top:18%;width:60px;height:60px"></i>
+  </div>
+
+  <button class="folder-btn" type="button" aria-label="MINJI.zip 열기">
+    <svg class="folder" viewBox="0 0 200 160" aria-hidden="true">
+      <defs>
+        <linearGradient id="fBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6B93B"/><stop offset="1" stop-color="#E49B17"/></linearGradient>
+        <linearGradient id="fFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#FBC64F"/></linearGradient>
+      </defs>
+      <path d="M14 26c0-7 6-13 13-13h42c4 0 7 1.5 9.5 4L92 29h81c7 0 13 6 13 13v92c0 7-6 13-13 13H27c-7 0-13-6-13-13z" fill="url(#fBack)"/>
+      <rect x="14" y="52" width="172" height="96" rx="13" fill="url(#fFront)"/>
+      <rect x="14" y="52" width="172" height="9" rx="4.5" fill="#fff" opacity=".4"/>
+      <!-- 지퍼: .zip 파일임을 알려주는 표시 -->
+      <path d="M100 53v58" stroke="#C48A12" stroke-width="9" stroke-dasharray="3.5 3.5" opacity=".9"/>
+      <rect x="89" y="108" width="22" height="15" rx="4.5" fill="#8A6411"/>
+      <circle cx="100" cy="134" r="7" fill="none" stroke="#8A6411" stroke-width="3"/>
+    </svg>
+    <span class="folder-name">MINJI.zip</span>
+  </button>
+
+  <p class="intro-hint"><span class="h-mouse">클릭해서</span><span class="h-touch">탭해서</span> 열어보세요 <span class="pointer" aria-hidden="true">👆</span></p>
+  <div class="flash" aria-hidden="true"></div>
+</div>
+<div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+<div class="bgm" id="bgm">
+  <div class="bgm-tip"><span>🎵 화면을 눌러 재생</span><button type="button" id="bgm-close" aria-label="닫기">✕</button></div>
+  <div class="bgm-frame"><div id="bgm-player"></div></div>
+</div>
+<button class="bgm-btn" id="bgm-btn" type="button" aria-pressed="false" aria-label="배경음악 켜기" hidden>🔇</button>
+
+<script>
+/* 배경음악 — 라라랜드 "Another Day of Sun" (YouTube 공식 음원 영상 재생기를 숨겨서 사용)
+   · 오프닝 폴더를 탭하는 순간 시작해서 3.5초 동안 서서히 커짐
+   · 오른쪽 위 🎵 버튼으로 끄기/켜기
+   · 브라우저가 소리를 막으면 2.5초 뒤 작은 재생 화면이 떠서 직접 눌러 재생 */
+(function(){
+  var VIDEO_ID = 'WxCz0UNUNeQ', VOL = 70, FADE_MS = 3500;
+  var box = document.getElementById('bgm');
+  var btn = document.getElementById('bgm-btn');
+  var closeBtn = document.getElementById('bgm-close');
+  if (!box || !btn) return;
+  btn.hidden = false;
+
+  var player = null, ready = false, on = false, want = false, vol = 0;
+  var fadeId = 0, checkId = 0, waitId = 0;
+
+  function setBtn(){
+    btn.textContent = on ? '🎵' : '🔇';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
+  }
+  function setVol(v){ vol = v; try { player.setVolume(Math.round(v)); } catch (e) {} }
+  function fadeTo(target, ms, done){
+    clearInterval(fadeId);
+    var from = vol, t0 = Date.now();
+    fadeId = setInterval(function(){
+      var p = Math.min(1, (Date.now() - t0) / ms);
+      setVol(from + (target - from) * p);
+      if (p >= 1) { clearInterval(fadeId); if (done) done(); }
+    }, 80);
+  }
+  function attempt(){
+    if (!ready) return;
+    clearInterval(fadeId);
+    try { setVol(0); player.unMute(); player.playVideo(); } catch (e) {}
+    clearTimeout(checkId);
+    checkId = setTimeout(function(){
+      var st; try { st = player.getPlayerState(); } catch (e) {}
+      if (want && st !== 1 && st !== 3) box.classList.add('show');   // 소리가 막힌 기기
+    }, 2500);
+  }
+  function start(){
+    want = true; on = true; setBtn();
+    if (ready) { attempt(); return; }
+    clearTimeout(waitId);
+    waitId = setTimeout(function(){ if (!ready) { want = false; on = false; setBtn(); } }, 8000);   // 재생기를 못 불러오면 꺼진 상태로
+  }
+  function stop(){
+    want = false; on = false; setBtn();
+    clearTimeout(checkId); box.classList.remove('show');
+    fadeTo(0, 400, function(){ try { player.pauseVideo(); } catch (e) {} });
+  }
+
+  btn.addEventListener('click', function(){ if (on) stop(); else start(); });
+  if (closeBtn) closeBtn.addEventListener('click', function(){ box.classList.remove('show'); });
+  document.addEventListener('visibilitychange', function(){
+    if (!ready) return;
+    try {
+      if (document.hidden) { if (on) player.pauseVideo(); }
+      else if (want && on) player.playVideo();
+    } catch (e) {}
+  });
+
+  /* YouTube 재생기 불러오기 */
+  window.onYouTubeIframeAPIReady = function(){
+    var vars = {playsinline: 1, controls: 1, disablekb: 1, fs: 0, rel: 0, modestbranding: 1, iv_load_policy: 3};
+    if (/^https?:/.test(location.protocol)) vars.origin = location.origin;
+    player = new YT.Player('bgm-player', {
+      width: 200, height: 200, videoId: VIDEO_ID, playerVars: vars,
+      events: {
+        onReady: function(){ ready = true; setVol(0); if (want) attempt(); },
+        onStateChange: function(e){
+          if (e.data === 1) {                                      // 재생 시작
+            clearTimeout(checkId); box.classList.remove('show');
+            if (!want) { try { player.pauseVideo(); } catch (x) {} return; }
+            on = true; setBtn();
+            if (vol < VOL) fadeTo(VOL, FADE_MS);
+          } else if (e.data === 0) {                               // 노래 끝
+            on = false; want = false; setBtn();
+          }
+        }
+      }
+    });
+  };
+  var tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  tag.async = true;
+  document.head.appendChild(tag);
+
+  window.MINJI_BGM = {start: start};
+})();
+</script>
+
+<script>
+(function(){
+  try {
+    var root = document.documentElement;
+    var intro = document.getElementById('intro');
+    var box = document.getElementById('sparkles');
+    if (!intro) { root.classList.remove('has-intro','locked'); return; }
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function rnd(a, b){ return a + Math.random() * (b - a); }
+
+    /* 반짝이 만들기: cls=클래스, n=개수, 크기 범위, 지연 최대, 지속시간 범위, 붙일 곳, 무한 반복 여부 */
+    function sparkle(cls, n, sMin, sMax, delayMax, dur, parent, forever){
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < n; i++) {
+        var s = document.createElement('i');
+        var sz = rnd(sMin, sMax);
+        s.className = cls;
+        s.style.left = rnd(0, 100) + '%';
+        s.style.top = rnd(0, 100) + '%';
+        s.style.width = s.style.height = sz + 'px';
+        s.style.animationDelay = rnd(0, delayMax) + 's';
+        s.style.animationDuration = rnd(dur[0], dur[1]) + 's';
+        if (forever) s.style.animationIterationCount = 'infinite';
+        frag.appendChild(s);
+      }
+      parent.appendChild(frag);
+    }
+
+    /* 열기 전에도 배경이 살아 있도록 은은한 반짝임 */
+    if (!reduce) sparkle('sp', 18, 3.5, 7, 4, [3, 4.8], intro.querySelector('.intro-bg'), true);
+
+    var opened = false;
+    function openIt(){
+      if (opened) return;
+      opened = true;
+      try { if (window.MINJI_BGM) window.MINJI_BGM.start(); } catch (e) {}   // 탭한 바로 그 순간 음악 시작
+      intro.classList.add('opening');
+      if (!reduce) {
+        sparkle('sp', 70, 3, 9, 3.2, [2.4, 4], box, false);            // 하얗고 동그란 작은 빛
+      }
+      setTimeout(function(){ root.classList.add('revealed'); }, 450);       // 하얀 빛이 퍼질 때 첫 화면 등장
+      setTimeout(function(){
+        intro.style.display = 'none';
+        root.classList.remove('locked');
+        window.scrollTo(0, 0);
+      }, 1700);
+      setTimeout(function(){ box.innerHTML = ''; }, reduce ? 100 : 8500);
+    }
+    intro.addEventListener('click', openIt);
+  } catch (e) {
+    /* 어떤 이유로든 오류가 나면 오프닝을 건너뛰고 바로 첫 화면을 보여줌 */
+    document.documentElement.classList.remove('has-intro', 'locked');
+  }
+})();
+</script>
+
+<main>
+  <section class="hero">
+    <span class="eyebrow">👋 NICE TO MEET YOU</span>
+    <h1 class="hero-sub"><span class="ln">From Bedside</span><span class="ln">to Beyond.</span></h1>
+
+    <p class="hero-copy">
+      <span class="ln">환자의 가장 가까운 곳에서 시작해,</span>
+      <span class="ln"><mark>더 많은 환자의 내일</mark>을 고민하는</span>
+      <span class="ln big"><mark>Medical Affairs MSL</mark></span>
+      <span class="ln big"><mark>김민지</mark>입니다.</span>
+    </p>
+
+    <div class="chips" aria-label="핵심 경력">
+      <span class="chip">🩺 RN</span>
+      <span class="chip">🇺🇸 NCLEX-RN</span>
+      <span class="chip">🗣️ 의료통역(EN)</span>
+      <span class="chip">🏥 5Y Clinical</span>
+      <span class="chip">🌏 23 Countries</span>
+    </div>
+
+    <div class="scroll">SCROLL TO OPEN <span class="arrow" aria-hidden="true">↓</span></div>
+  </section>
+
+  <section>
+    <p class="section-kicker rv" data-rv="1" style="--n:0">01 · MY STORY</p>
+    <h2 class="rv" data-rv="1" style="--n:1">Helping People.<br>Thinking Wider.</h2>
+    <p class="section-lead rv" data-rv="1" style="--n:2">
+      한눈에 보는 제 시작과 방향입니다.
+    </p>
+
+    <div class="story-grid rv-stagger" data-rv="2">
+      <article class="story-card">
+        <div class="story-icon">💚</div>
+        <h3>Helping</h3>
+        <p>해외 의료봉사 · 유기견센터 정기 봉사<br>“누군가에게 도움이 되는 사람”</p>
+      </article>
+
+      <article class="story-card">
+        <div class="story-icon">🩺</div>
+        <h3>Bedside</h3>
+        <p>중학생 때부터 꿈꾼 ICU Nurse<br>서울아산병원 임상 5년</p>
+      </article>
+
+      <article class="story-card">
+        <div class="story-icon">🌏</div>
+        <h3>Wider World</h3>
+        <p>호주 교환학생 · 미국 병원 인턴십<br>23개국 여행 · K-Culture Buddy</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-kicker rv" data-rv="1" style="--n:0">02 · WHY PHARMA?</p>
+    <h2 class="rv" data-rv="1" style="--n:1">One Goal.</h2>
+
+    <div class="goal rv" data-rv="1" style="--n:2">
+      <div class="goal-words">
+        <span>Bedside</span><span class="dot">•</span>
+        <span>Science</span><span class="dot">•</span>
+        <span>Partnership</span>
+      </div>
+      <p class="goal-copy">
+        <span class="ln">환자 한 사람의 곁에서 배운</span>
+        <span class="ln">임상 경험을 바탕으로,</span>
+        <span class="ln">이제는 <b>더 많은 환자에게 도움이 되는</b></span>
+        <span class="ln"><b class="nb">Medical Professional</b>로 성장하고 싶습니다.</span>
+      </p>
+    </div>
+
+    <div class="journey rv-stagger" data-rv="2" aria-label="커리어 방향">
+      <div class="journey-row">
+        <div class="ico">🩺</div>
+        <div><b>BEDSIDE</b><small>환자의 가장 가까운 곳에서</small></div>
+      </div>
+      <div class="journey-row">
+        <div class="ico">🔬</div>
+        <div><b>SCIENCE</b><small>의학적 근거와 연구를 연결하고</small></div>
+      </div>
+      <div class="journey-row">
+        <div class="ico">🤝</div>
+        <div><b>PARTNERSHIP</b><small>교수님들과 더 나은 치료의 내일로</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="keywords-head rv" data-rv="1" style="--n:0">
+      <p class="section-kicker">03 · ABOUT ME</p>
+      <h2 class="keywords-title">7 Keywords About Me</h2>
+      <p class="keywords-sub">Curious. Colorful. Growing.</p>
+    </div>
+
+    <div class="acronym rv" data-rv="1" style="--n:1" role="img" aria-label="7개 키워드의 앞글자를 모으면 MAGICAL">
+      <div class="ac-letters" aria-hidden="true">
+        <i style="--n:0">M</i><i style="--n:1">A</i><i style="--n:2">G</i><i style="--n:3">I</i><i style="--n:4">C</i><i style="--n:5">A</i><i style="--n:6">L</i>
+      </div>
+      <p class="ac-cap">7개 키워드의 앞글자를 모으면 <b>MAGICAL</b> ✨</p>
+    </div>
+
+    <div class="keyword-grid rv-stagger" data-rv="2">
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">🎹</span>
+          <span>
+            <span class="kw-name"><span class="ini">M</span>usic</span>
+            <span class="kw-short">Piano · Drums · Singing</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>피아노와 드럼을 연주하고 노래하는 것을 좋아합니다. 음악은 오래된 취미이자 에너지원입니다.</p></div>
+      </details>
+
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">🏃‍♀️</span>
+          <span>
+            <span class="kw-name"><span class="ini">A</span>ctive</span>
+            <span class="kw-short">Bowling · Hiking · Running · Fitness · Pilates · Pole Dance</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>새로운 운동을 배우는 과정과 꾸준히 몸을 쓰는 생활을 좋아합니다.</p></div>
+      </details>
+
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">🌏</span>
+          <span>
+            <span class="kw-name"><span class="ini">G</span>lobal</span>
+            <span class="kw-short">23 Countries · Global Experience</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>호주 교환학생, 미국 병원 인턴십, 23개국 여행을 통해 다양한 관점과 문화를 경험했습니다.</p></div>
+      </details>
+
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">📈</span>
+          <span>
+            <span class="kw-name"><span class="ini">I</span>nvestor</span>
+            <span class="kw-short">ETF · U.S. & Korea · FX · Bonds · Gold</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>시장과 거시경제를 공부하며 ETF, 미국·한국 주식, 환율, 채권, 금 등으로 포트폴리오를 관리합니다.</p></div>
+      </details>
+
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">🩺</span>
+          <span>
+            <span class="kw-name"><span class="ini">C</span>linical</span>
+            <span class="kw-short">5 Years Clinical Experience</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>서울아산병원 임상 경험을 바탕으로 환자 관점과 현장 감각을 중요하게 생각합니다.</p></div>
+      </details>
+
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">🤖</span>
+          <span>
+            <span class="kw-name"><span class="ini">A</span>I</span>
+            <span class="kw-short">Learn Faster · Work Smarter</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>AI를 학습, 정보 정리, 아이디어 확장에 적극 활용하며 더 빠르고 깊게 배우는 방법을 탐구합니다.</p></div>
+      </details>
+
+      <details class="keyword">
+        <summary>
+          <span class="kw-icon">🔬</span>
+          <span>
+            <span class="kw-name"><span class="ini">L</span>ife Science</span>
+            <span class="kw-short">MSL · Research · Medical Communication</span>
+            <span class="tap">TAP TO OPEN +</span>
+          </span>
+        </summary>
+        <div class="kw-more"><p>근거를 이해하고, 좋은 임상적 질문과 연구가 연결될 수 있도록 돕는 일을 하고 있습니다.</p></div>
+      </details>
+    </div>
+
+    <div class="conversation rv" data-rv="2" style="--n:0">
+      <b>Different interests, more conversations.</b><br>
+      의료·연구부터 여행, AI, 투자, 운동, 음악까지 — 다양한 주제로 이야기 나누는 것을 좋아합니다.
+    </div>
+  </section>
+
+  <section class="final" id="final">
+    <small>STILL LOADING<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></small>
+    <div class="loaded"><span class="who"><span class="tag"><span class="nb">From Bedside</span> <span class="nb">to Beyond.</span></span><span class="name">김민지 MSL</span></span></div>
+    <div class="progress" role="progressbar" aria-label="29 percent loaded" aria-valuemin="0" aria-valuemax="100" aria-valuenow="29"><span id="bar"></span></div>
+    <p class="pct-cap"><span class="num" id="pct">29</span>% loaded</p>
+
+    <ul class="load-log" aria-label="로딩 현황">
+      <li style="--i:0"><span class="st ok"></span><span class="tx">Bedside · 임상 5년</span><em>loaded</em></li>
+      <li style="--i:1"><span class="st ok"></span><span class="tx">Medical Affairs · MSL</span><em>loaded</em></li>
+      <li style="--i:2"><span class="st ok"></span><span class="tx">Global · 23 Countries</span><em>loaded</em></li>
+      <li style="--i:3" class="now"><span class="st spin"></span><span class="tx">Next chapter · with you</span><em>loading…</em></li>
+    </ul>
+
+    <p class="final-copy">
+      아직 배우고, 연결하고, 성장할 이야기가 많이 남아 있습니다.<br><br>
+      <b>다음 이야기는 교수님과 함께 만들어가고 싶습니다.</b>
+    </p>
+
+    <div class="continue">TO BE CONTINUED<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var finalEl = document.getElementById('final');
+  var pctEl = document.getElementById('pct');
+  var bar = document.getElementById('bar');
+  var TARGET = 29;
+
+  function setPct(v){
+    pctEl.textContent = Math.round(v);
+    bar.style.width = v + '%';
+  }
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 모션을 줄인 설정이거나 구형 브라우저면: 애니메이션 없이 29% 완성 화면 그대로 */
+  if (reduce || !('IntersectionObserver' in window)) { setPct(TARGET); return; }
+
+  root.classList.add('js');
+  setPct(0);
+
+  /* MAGICAL 글자 타일: 화면에 들어오면 차례로 등장 */
+  var letters = document.querySelector('.ac-letters');
+  if (letters) {
+    var io1 = new IntersectionObserver(function(es){
+      if (es[0].isIntersecting) { letters.classList.add('in'); io1.disconnect(); }
+    }, {threshold: .6});
+    io1.observe(letters);
+  }
+
+  /* 01·02·03 섹션을 1~2단계로 나눠 보여주기
+     1단계(제목 등)가 보이면 먼저 나타나고, 2단계(카드·내용)는 화면에 들어왔을 때 1단계보다 0.9초 이상 뒤에 나타난다 */
+  var STEP_GAP = 900;
+  var state = new Map();
+  function st(sec){ var s = state.get(sec); if (!s) { s = {t1: 0}; state.set(sec, s); } return s; }
+  function showStep1(sec){
+    var s = st(sec);
+    if (s.t1) return;
+    s.t1 = Date.now();
+    sec.querySelectorAll('[data-rv="1"]').forEach(function(n){ n.classList.add('rv-in'); });
+  }
+  var io3 = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return;
+      var el = e.target, sec = el.closest('section');
+      io3.unobserve(el);
+      if (el.getAttribute('data-rv') === '1') { showStep1(sec); return; }
+      var s = st(sec);
+      if (!s.t1) { showStep1(sec); s.t1 = Date.now() - STEP_GAP; }   // 제목을 지나쳐 바로 내용으로 온 경우
+      setTimeout(function(){ el.classList.add('rv-in'); }, Math.max(0, s.t1 + STEP_GAP - Date.now()));
+    });
+  }, {threshold: .15, rootMargin: '0px 0px -6% 0px'});
+  document.querySelectorAll('[data-rv]').forEach(function(n){ io3.observe(n); });
+
+  /* 마지막 장: 화면에 들어오면 한 번에 하나씩 순서대로 진행
+     ① 막대가 0 → 29%로 차오름  ② 로딩 항목이 하나씩 체크됨  ③ TO BE CONTINUED 등장 (이후엔 마지막 스피너만 돎)
+     화면을 벗어났다가 다시 들어오면 처음부터 다시 보여줌 */
+  var FILL = 2400, GAP = 300, LOG_TIME = 2600;
+  var raf = 0, timers = [], t0 = 0;
+
+  function clearAll(){
+    cancelAnimationFrame(raf);
+    timers.forEach(clearTimeout); timers = [];
+  }
+  function resetFinal(){
+    clearAll();
+    finalEl.classList.remove('is-logging', 'is-done');
+    setPct(0);
+    bar.style.opacity = 0;
+  }
+  function fillFrame(ts){
+    if (!t0) t0 = ts;
+    var p = Math.min(1, (ts - t0) / FILL);
+    var v = TARGET * (1 - Math.pow(1 - p, 3));       // 처음엔 빠르게, 끝으로 갈수록 느리게
+    setPct(v);
+    bar.style.opacity = v > 0.3 ? 1 : 0;
+    if (p < 1) raf = requestAnimationFrame(fillFrame);
+    else { setPct(TARGET); bar.style.opacity = 1; }
+  }
+  function playFinal(){
+    resetFinal();
+    t0 = 0;
+    raf = requestAnimationFrame(fillFrame);                                                                   // ① 막대
+    timers.push(setTimeout(function(){ finalEl.classList.add('is-logging'); }, FILL + GAP));                  // ② 항목 체크
+    timers.push(setTimeout(function(){ finalEl.classList.add('is-done'); }, FILL + GAP + LOG_TIME));          // ③ TO BE CONTINUED
+  }
+
+  resetFinal();
+  var io2 = new IntersectionObserver(function(es){
+    if (es[0].isIntersecting) playFinal();
+    else resetFinal();
+  }, {threshold: .35});
+  io2.observe(finalEl);
+})();
+</script>
+</body>
+</html>
